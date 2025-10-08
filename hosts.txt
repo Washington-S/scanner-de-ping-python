@@ -1,0 +1,9 @@
+8.8.8.8 -> Google DNS
+1.1.1.1 -> Cloudflare DNS
+dns.google -> Google DNS(domínio)
+github.com -> GitHub
+microsoft.com -> Microsoft
+cloudflare.com -> Cloudflare
+gov.br -> Governo Brasileiro
+uol.com.br -> UOL
+192.168.1.1 - Roteador Local                  
