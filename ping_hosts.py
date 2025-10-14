@@ -1,3 +1,5 @@
+import subprocess
+import sys
 '''
  
 'r'  -> Usado somente para ler algo
@@ -17,7 +19,19 @@ def read_hosts():
             hosts.append(line)     # adiciona a linha na lista
     return hosts
 
-lista = read_hosts()   # chamando funcao
+hosts_list = read_hosts()   # chamando funcao
 
-for host in lista:
-    print(host, '\n')
+for host in hosts_list:
+    if ' - ' in host:
+        addr, label = host.split(' - ', 1)
+    elif '-' in host:
+        addr, label = host.split('-', 1)
+    else:
+        addr, label = host, ''  
+    addr = addr.strip()
+    label = label.strip()
+
+    print(f"Verificando {addr}" + (f" - {label}" if label else "") + "...")
+    
+print(sys.platform) 
+

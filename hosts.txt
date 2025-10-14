@@ -6,4 +6,4 @@ microsoft.com -> Microsoft
 cloudflare.com -> Cloudflare
 gov.br -> Governo Brasileiro
 uol.com.br -> UOL
-192.168.1.1 - Roteador Local                  
+192.168.1.1 -> Roteador Local                  
