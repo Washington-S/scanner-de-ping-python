@@ -33,5 +33,25 @@ for host in hosts_list:
 
     print(f"Verificando {addr}" + (f" - {label}" if label else "") + "...")
     
-print(sys.platform) 
+    if sys.platform.startswith('win'):         # monta o comando 'ping' de acordo com o sistema operacional
+        cmd = ['ping', '-n','1', '-w', '1000', addr]     # usado no windows
+    
+    else:
+        cmd = ['ping', '-c', '1', '-w', '1', addr]      # comando usado no (linux/mac)
 
+    
+    try:
+            # executa o comando ping e captura a saida(sem mostrar no terminal) e converte para texto
+        resultado = subprocess.run(cmd, capture_output=True, text=True, timeout=3)
+            # pega a saída (stdout ou stderr) e coloca em minusculas
+        saida = (resultado.stdout or resultado.stderr or '').lower()
+
+        if 'tempo=' in saida or 'time=' in saida:
+            print(f'{addr} está ativo ✅')  # se houver, o host respondeu
+        else:
+            print(f'{addr} está inátivo ❌') # se não houver, o host NÃO respondeu
+
+    except subprocess.TimeoutExpired:
+        print(f'{addr} inativo (timeout) ❌')   # se o comando demorar demais
+    except Exception as e:
+        print(f'{addr} erro ao executar ping: {e}') # se ocorrer outro erro
