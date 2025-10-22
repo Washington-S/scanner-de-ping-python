@@ -1,0 +1,15 @@
+                          Relatório de Pings                          
+                     Gerado em: 25-10-22 11:03:59                     
+
+----------------------------------------------------------------------
+Endereço                  Descrição                      Status         
+----------------------------------------------------------------------
+8.8.8.8                  Google DNS                     Ativo          
+1.1.1.1                  Cloudflare DNS                 Ativo          
+dns.google               Google DNS(domínio)            Ativo          
+github.com               GitHub                         Ativo          
+cloudflare.com           Cloudflare                     Ativo          
+uol.com.br               UOL                            Ativo          
+
+----------------------------------------------------------------------
+Resumo: 6 ativos / 0 inativos (Total: 6)
