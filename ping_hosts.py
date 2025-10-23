@@ -44,9 +44,9 @@ for host in hosts_list:
     
     try:
             # executa o comando ping e captura a saida(sem mostrar no terminal) e converte para texto
-        resultado = subprocess.run(cmd, capture_output=True, text=True, timeout=3)
+        relatorio = subprocess.run(cmd, capture_output=True, text=True, timeout=3)
             # pega a saída (stdout ou stderr) e coloca em minusculas
-        saida = (resultado.stdout or resultado.stderr or '').lower()
+        saida = (relatorio.stdout or relatorio.stderr or '').lower()
 
         if 'tempo=' in saida or 'time=' in saida:
             status = 'Ativo'
@@ -59,12 +59,12 @@ for host in hosts_list:
         print(f'{addr} inativo (timeout) ❌')   # se o comando demorar demais
     except Exception as e:
         print(f'{addr} erro ao executar ping: {e}') # se ocorrer outro erro
-    # guarda cada resultado em results=[]
+    # guarda cada relatorio em results=[]
     results.append({'addr': addr, 'label': label, 'status': status})
 
 now = datetime.datetime.now().strftime('%y-%m-%d %H:%M:%S')  # data atual
 
-output_file = 'resultado.txt'
+output_file = 'relatorio.txt'
 with open(output_file, 'w', encoding='utf-8') as f:
     # ---------- Cabeçalho -----------
     f.write(f"{'Relatório de Pings':^70}\n")     
